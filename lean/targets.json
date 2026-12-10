@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150938-6E4E-marcus-a344083-nonpolygonal-pythagorean-triple",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that $(3,4,5)$ is a positive Pythagorean triple with all three entries in OEIS A090467. Show that every positive Pythagorean triple $(x,y,z)$ with all three entries in A090467 satisfies $\\{x,y\\}=\\{3,4\\}$ and $z=5$.",
+          "title": "Marcus’s uniqueness conjecture for nonpolygonal Pythagorean triples (OEIS A344083)",
+          "value": "The conjecture identifies every positive integer right triangle attaining the minimum score in A344083."
+        },
+        "zh": {
+          "statement": "证明 $(3,4,5)$ 是三项均属于 OEIS A090467 的正整数勾股三元组。再证明对任意三项均属于 A090467 的正整数勾股三元组 $(x,y,z)$，都有 $\\{x,y\\}=\\{3,4\\}$ 且 $z=5$。",
+          "title": "Marcus 关于非多边形数勾股三元组的唯一性猜想（OEIS A344083）",
+          "value": "该猜想刻画了在 A344083 所用计分中取得最小值的全部正整数边直角三角形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Marcus"
+        ],
+        "locator": "A344083, COMMENTS, second item beginning “Conjecture: there are no other Pythagorean triples”. The first item gives the minimum and identifies (3, 4, 5).",
+        "path": "README.md",
+        "prior_credit": "Michel Marcus posed the conjecture in A344083. TrureTuring’s fixed Lean declaration D5.S3.Arith.Congruence.MarcusPythagoreanNonpolygonalTriple.result proves the existence and uniqueness claim for all positive integer Pythagorean triples.\n\nMichel Marcus 在 A344083 中提出此猜想。TrureTuring 的固定 Lean 声明 D5.S3.Arith.Congruence.MarcusPythagoreanNonpolygonalTriple.result 证明了完整的存在性和唯一性结论，涵盖所有正整数勾股三元组。",
+        "revision": "4d18c7384239cff84229c1e582f9b65686d3bbb4",
+        "sha256": "6e33241ffd348cdc73428eb8db841ee425e425bda651b2e30972e17217366262"
+      },
+      "state": "preparing",
+      "target_digest": "49a17421dd2ff6d4f33025265387c867a0e64ae337f35a290ec1fb4558c93ffd"
+    }
+  }
 }
