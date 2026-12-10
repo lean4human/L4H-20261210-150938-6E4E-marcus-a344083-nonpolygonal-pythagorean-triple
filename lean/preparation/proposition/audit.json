@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold includes order three and index three. Natural subtraction of two agrees with integer subtraction at these orders.",
+      "clause": "membership-definition",
+      "conclusion": "Membership holds exactly when there is no admissible pair whose polygonal value equals the candidate.",
+      "definitions": "marcusPolygonal takes the side count k and index m and returns m plus (k minus 2) times the binomial coefficient m choose 2.",
+      "dependencies": "The fixed declaration at lines 19–24 records the equivalent polygonal formula. Nat.choose supplies the binomial coefficient in the frozen target.",
+      "hypotheses": "Both witnesses are integers at least three in the manuscript. Lean uses natural witnesses and strict inequalities 2 < k and 2 < m.",
+      "nonvacuity": "The definition admits the small positive nonpolygonal values and excludes the triangular value at order and index three.",
+      "quantifiers": "For each candidate natural number in the relevant positive domain, Lean negates existence of the joint pair of polygonal witnesses.",
+      "scope_and_credit": "A090467 supplies the membership predicate cited in Marcus’s A344083 comment. The target applies it to positive sides.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either zero leg fails its explicit premise. A zero hypotenuse is impossible under the two positive leg premises and square equality.",
+      "clause": "positive-triple-domain",
+      "conclusion": "The domain expressed by the first three implications is exactly the domain of positive integer Pythagorean triples.",
+      "definitions": "The first two coordinates are the legs and the third coordinate is the hypotenuse in the written square equality.",
+      "dependencies": "The Lean fragment uses only natural-number order and arithmetic to express the triple conditions.",
+      "hypotheses": "The Lean premises require positive legs. Their positive square sum forces positivity of the natural hypotenuse.",
+      "nonvacuity": "The manuscript’s named triple satisfies the positivity and square equality conditions, as recorded by the first conjunct.",
+      "quantifiers": "Lean quantifies over every ordered choice of natural variables x, y and z before imposing the triple conditions.",
+      "scope_and_credit": "The sequence heading and the PARI listing describe positive Pythagorean triples. The table’s computation limit belongs only to the listing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order and index restrictions apply to each of the three membership assertions, including exclusion of indices one and two.",
+      "clause": "named-witness",
+      "conclusion": "The first conjunct asserts three A090467 memberships together with the Pythagorean identity for the named triple.",
+      "definitions": "Each membership test uses marcusNonpolygonal and the fourth test is the square equality for the displayed orientation.",
+      "dependencies": "The witness uses the same membership definition as the universal clause and has only a closed natural arithmetic equality.",
+      "hypotheses": "The four assertions are unconditional. The numerals for the two legs and the hypotenuse are all positive.",
+      "nonvacuity": "The named example supplies an explicit qualifying triple for the universal clause and records that the minimum is attained.",
+      "quantifiers": "This conjunct concerns the single named triple with legs three and four and hypotenuse five.",
+      "scope_and_credit": "A344083 COMMENTS item 1 identifies the attaining triple. The later Trureturing theorem proves the associated witness conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finset equality accepts either order of the legs and entails that the two legs are distinct. There is no hypotenuse bound.",
+      "clause": "universal-uniqueness",
+      "conclusion": "The unordered leg set must be {3, 4}, and the hypotenuse must equal 5. This gives the positive proof direction.",
+      "definitions": "The square equality identifies the hypotenuse, and Finset equality models the two straight legs without choosing their order.",
+      "dependencies": "The fixed result has the same proposition after unfolding the membership predicate and its polygonal number definition.",
+      "hypotheses": "Both legs are positive, the square equality holds, and x, y and z must all satisfy marcusNonpolygonal.",
+      "nonvacuity": "The separately verified (3,4,5) example satisfies every premise of the universal implication.",
+      "quantifiers": "For every natural x, y and z, Lean asserts the leg and hypotenuse conclusions whenever the stated premises hold.",
+      "scope_and_credit": "The universal clause formalizes the A090467 rephrasing of Marcus’s second comment. Trureturing provides the full later proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7d278314d876cbd1afbecaf4d33eb597fd538cbf2c85009f24d7726e3a09042",
+  "repository": "lean4human/L4H-20261210-150938-6E4E-marcus-a344083-nonpolygonal-pythagorean-triple",
+  "reviewer_operation": "site-review-hY2IYIWsJXRebDElWnq9GU4wvEpFO4XV-wyl6wnJAqQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A344083 COMMENTS item 2 explicitly restates the minimum-score uniqueness claim as the uniqueness of a triple with three A090467 entries. Item 1 identifies (3,4,5) as attaining the minimum. The frozen target includes that witness and the entire universal uniqueness implication. The positive integer domains, polygonal restrictions, three membership hypotheses, unordered legs and fixed hypotenuse all match. The bounded table documents sequence values. The two sentence formulations in item 2 express one conjecture.",
+  "source_digest": "6e33241ffd348cdc73428eb8db841ee425e425bda651b2e30972e17217366262",
+  "target_id": "proposition"
+}
