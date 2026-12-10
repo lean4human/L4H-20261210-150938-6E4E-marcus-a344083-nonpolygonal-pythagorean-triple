@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A positive integer $n$ belongs to OEIS A090467 if there are no integers $k,m\\ge 3$ with $n=m+(k-2)\\binom{m}{2}$, where $k$ is the number of sides and $m$ is the polygonal index.",
+      "id": "membership-definition",
+      "lean_fragment": "def marcusPolygonal (k m : Nat) : Nat :=\n  m + (k - 2) * Nat.choose m 2\n\ndef marcusNonpolygonal (n : Nat) : Prop :=\n  ¬ ∃ k : Nat, 2 < k ∧ ∃ m : Nat, 2 < m ∧ n = marcusPolygonal k m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive Pythagorean triple $(x,y,z)$ consists of positive integers with $x^2+y^2=z^2$, with $z$ the hypotenuse.",
+      "id": "positive-triple-domain",
+      "lean_fragment": "    ∀ x y z : ℕ, 0 < x → 0 < y → x ^ 2 + y ^ 2 = z ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $(3,4,5)$ is a positive Pythagorean triple with all three entries in OEIS A090467.",
+      "id": "named-witness",
+      "lean_fragment": "  (marcusNonpolygonal 3 ∧ marcusNonpolygonal 4 ∧ marcusNonpolygonal 5 ∧ 3 ^ 2 + 4 ^ 2 = 5 ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that every positive Pythagorean triple $(x,y,z)$ with all three entries in A090467 satisfies $\\{x,y\\}=\\{3,4\\}$ and $z=5$.",
+      "id": "universal-uniqueness",
+      "lean_fragment": "    ∀ x y z : ℕ, 0 < x → 0 < y → x ^ 2 + y ^ 2 = z ^ 2 →\n      marcusNonpolygonal x → marcusNonpolygonal y → marcusNonpolygonal z →\n        ({x, y} : Finset ℕ) = {3, 4} ∧ z = 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d18c7384239cff84229c1e582f9b65686d3bbb4",
+  "reading": {
+    "en": {
+      "contribution": "The formalization verifies the named witness and asserts that every qualifying triple has unordered legs three and four and hypotenuse five.",
+      "credit": "Michel Marcus posed the conjecture in OEIS A344083, COMMENTS item 2. The entry bears the date 9 May 2021. Trureturing contributors supplied the later Lean proof.",
+      "motivation": "The entry asks which positive integer right triangles attain the minimum of its polygonal-index score.",
+      "statement": "Prove that $(3,4,5)$ is a positive Pythagorean triple with all three entries in OEIS A090467. Show that every positive Pythagorean triple $(x,y,z)$ with all three entries in A090467 satisfies $\\{x,y\\}=\\{3,4\\}$ and $z=5$.",
+      "title": "Marcus’s uniqueness conjecture for nonpolygonal Pythagorean triples (OEIS A344083)"
+    },
+    "zh": {
+      "contribution": "形式化同时保留指定三元组符合条件的见证和全称唯一性结论，两条直角边可互换，斜边固定为五。",
+      "credit": "Michel Marcus 在 OEIS A344083 的 COMMENTS 第 2 条提出猜想，条目署名日期是 2021 年 5 月 9 日。后来的 Lean 证明由 Trureturing 贡献者提供。",
+      "motivation": "OEIS A344083 用多边形数的项指标给正整数边直角三角形计分，猜想刻画了取得最小分数的三元组。",
+      "statement": "证明 $(3,4,5)$ 是三项均属于 OEIS A090467 的正整数勾股三元组。再证明对任意三项均属于 A090467 的正整数勾股三元组 $(x,y,z)$，都有 $\\{x,y\\}=\\{3,4\\}$ 且 $z=5$。",
+      "title": "Marcus 关于非多边形数勾股三元组的唯一性猜想（OEIS A344083）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150938-6E4E-marcus-a344083-nonpolygonal-pythagorean-triple",
+  "review_scope": {
+    "boundary_cases": "Both polygonal parameters include the value three. Parameters below three and triples with a zero side lie outside the stated definitions.",
+    "correspondence": {
+      "conclusion": "The named triple qualifies, and every qualifying triple has the leg set {3, 4} and hypotenuse 5.",
+      "correspondence": "The first conjunct registers the example in item 1. The universal conjunct expresses item 2 in its explicit A090467 formulation.",
+      "definitions": "A090467 membership is the absence of a polygonal representation with order and index at least three. Target uses the equivalent binomial formula.",
+      "hypotheses": "The three sides are positive integers, satisfy the Pythagorean equation, and each belongs to A090467.",
+      "reviewer": "site-review-hY2IYIWsJXRebDElWnq9GU4wvEpFO4XV-wyl6wnJAqQ",
+      "scope": "The target covers every positive integer Pythagorean triple up to leg order, with neither a primitivity hypothesis nor a hypotenuse bound.",
+      "source_statement": "A344083 COMMENTS item 2 gives the membership and minimum-score phrasings of one uniqueness conjecture. Item 1 identifies its attaining example."
+    },
+    "dependencies": "The proposition uses Mathlib natural numbers, Nat.choose, powers, and Finset. The pinned Trureturing declaration is used in the separate solution file.",
+    "domains": "The three variables range over natural numbers. Positive legs and the square equality entail a positive hypotenuse. The polygonal witnesses are natural numbers at least three.",
+    "nonvacuity": "The existence conjunct expressly verifies A090467 membership of three, four and five together with their Pythagorean identity.",
+    "preparer": "site-publication-4d18c7384239cff84229c1e582f9b65686d3bbb4",
+    "reviewer": "site-review-hY2IYIWsJXRebDElWnq9GU4wvEpFO4XV-wyl6wnJAqQ",
+    "source_sha256": "6e33241ffd348cdc73428eb8db841ee425e425bda651b2e30972e17217366262",
+    "target_digest": "49a17421dd2ff6d4f33025265387c867a0e64ae337f35a290ec1fb4558c93ffd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Marcus"
+    ],
+    "locator": "A344083, COMMENTS, second item beginning “Conjecture: there are no other Pythagorean triples”. The first item gives the minimum and identifies (3, 4, 5).",
+    "path": "README.md",
+    "prior_credit": "Michel Marcus posed the conjecture in A344083. TrureTuring’s fixed Lean declaration D5.S3.Arith.Congruence.MarcusPythagoreanNonpolygonalTriple.result proves the existence and uniqueness claim for all positive integer Pythagorean triples.\n\nMichel Marcus 在 A344083 中提出此猜想。TrureTuring 的固定 Lean 声明 D5.S3.Arith.Congruence.MarcusPythagoreanNonpolygonalTriple.result 证明了完整的存在性和唯一性结论，涵盖所有正整数勾股三元组。",
+    "revision": "4d18c7384239cff84229c1e582f9b65686d3bbb4",
+    "sha256": "6e33241ffd348cdc73428eb8db841ee425e425bda651b2e30972e17217366262"
+  },
+  "source_digest": "6e33241ffd348cdc73428eb8db841ee425e425bda651b2e30972e17217366262",
+  "sources": {
+    "README.md": {
+      "sha256": "6e33241ffd348cdc73428eb8db841ee425e425bda651b2e30972e17217366262"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef marcusPolygonal (k m : Nat) : Nat :=\n  m + (k - 2) * Nat.choose m 2\n\ndef marcusNonpolygonal (n : Nat) : Prop :=\n  ¬ ∃ k : Nat, 2 < k ∧ ∃ m : Nat, 2 < m ∧ n = marcusPolygonal k m\n\ndef wishpool_target_prop : Prop :=\n  (marcusNonpolygonal 3 ∧ marcusNonpolygonal 4 ∧ marcusNonpolygonal 5 ∧ 3 ^ 2 + 4 ^ 2 = 5 ^ 2) ∧\n    ∀ x y z : ℕ, 0 < x → 0 < y → x ^ 2 + y ^ 2 = z ^ 2 →\n      marcusNonpolygonal x → marcusNonpolygonal y → marcusNonpolygonal z →\n        ({x, y} : Finset ℕ) = {3, 4} ∧ z = 5\n",
+    "state": "preparing",
+    "target_digest": "49a17421dd2ff6d4f33025265387c867a0e64ae337f35a290ec1fb4558c93ffd"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想刻画了在 A344083 所用计分中取得最小值的全部正整数边直角三角形。"
         }
       },
+      "review": {
+        "boundary_cases": "Both polygonal parameters include the value three. Parameters below three and triples with a zero side lie outside the stated definitions.",
+        "correspondence": {
+          "conclusion": "The named triple qualifies, and every qualifying triple has the leg set {3, 4} and hypotenuse 5.",
+          "correspondence": "The first conjunct registers the example in item 1. The universal conjunct expresses item 2 in its explicit A090467 formulation.",
+          "definitions": "A090467 membership is the absence of a polygonal representation with order and index at least three. Target uses the equivalent binomial formula.",
+          "hypotheses": "The three sides are positive integers, satisfy the Pythagorean equation, and each belongs to A090467.",
+          "reviewer": "site-review-hY2IYIWsJXRebDElWnq9GU4wvEpFO4XV-wyl6wnJAqQ",
+          "scope": "The target covers every positive integer Pythagorean triple up to leg order, with neither a primitivity hypothesis nor a hypotenuse bound.",
+          "source_statement": "A344083 COMMENTS item 2 gives the membership and minimum-score phrasings of one uniqueness conjecture. Item 1 identifies its attaining example."
+        },
+        "dependencies": "The proposition uses Mathlib natural numbers, Nat.choose, powers, and Finset. The pinned Trureturing declaration is used in the separate solution file.",
+        "domains": "The three variables range over natural numbers. Positive legs and the square equality entail a positive hypotenuse. The polygonal witnesses are natural numbers at least three.",
+        "evidence": {
+          "audit_sha256": "1e7d707a856c8e650cf27743ea2ed949cf96ed21ddc91d180b2926130fca979e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d7d278314d876cbd1afbecaf4d33eb597fd538cbf2c85009f24d7726e3a09042"
+        },
+        "nonvacuity": "The existence conjunct expressly verifies A090467 membership of three, four and five together with their Pythagorean identity.",
+        "preparer": "site-publication-4d18c7384239cff84229c1e582f9b65686d3bbb4",
+        "reviewer": "site-review-hY2IYIWsJXRebDElWnq9GU4wvEpFO4XV-wyl6wnJAqQ",
+        "source_sha256": "6e33241ffd348cdc73428eb8db841ee425e425bda651b2e30972e17217366262",
+        "target_digest": "49a17421dd2ff6d4f33025265387c867a0e64ae337f35a290ec1fb4558c93ffd"
+      },
       "source": {
         "authors": [
           "Michel Marcus"
@@ -34,7 +58,7 @@
         "revision": "4d18c7384239cff84229c1e582f9b65686d3bbb4",
         "sha256": "6e33241ffd348cdc73428eb8db841ee425e425bda651b2e30972e17217366262"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49a17421dd2ff6d4f33025265387c867a0e64ae337f35a290ec1fb4558c93ffd"
     }
   }
